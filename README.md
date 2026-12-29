@@ -64,7 +64,7 @@ $$V(\phi) = -\frac{1}{2}\mu_{\text{eff}}^2 \Vert{}\phi\Vert{}^2 + \frac{1}{4}\la
 
 $$\phi_i(t+1) = \phi_i(t) - \eta \left(-\mu_{\text{eff}}^2 + \lambda \sum_{k=0}^{15} \phi_k(t)^2\right) \phi_i(t)$$
 
-When a zero-divisor hazard (`zd_hazard`) or non-positive geometric margin is detected, $\mu_{\text{eff}}^2$ is dynamically boosted, expanding the VEV radius $\Vert{}\phi\Vert{} = \sqrt{\mu_{\text{eff}}^2 / \lambda}$ and shifting the regularized link matrix $C \in \mathbb{R}^{2 \times 4}$ away from the singular locus.
+When a zero-divisor hazard (zd_hazard) or non-positive geometric margin is detected, $\mu_{\text{eff}}^2$ is dynamically boosted, expanding the VEV radius $\Vert{}\phi\Vert{} = \sqrt{\mu_{\text{eff}}^2 / \lambda}$ and shifting the regularized link matrix $C \in \mathbb{R}^{2 \times 4}$ away from the singular locus.
 
 ### 2.3 Amplituhedron $G_+(2,4)$ Plücker Positivity Criterion
 
@@ -72,7 +72,7 @@ The regularized upper components of $P$ populate a $2 \times 4$ link matrix $C$.
 
 $$\Delta_{ij} = C_{0,i} C_{1,j} - C_{0,j} C_{1,i} > 0, \quad \forall (i,j) \in \{(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)\}$$
 
-An event passes the geometric trigger (`is_positive = 1`) if and only if:
+An event passes the geometric trigger (is_positive = 1) if and only if:
 
 $$\min_{(i,j)} \Delta_{ij} > 0$$
 
@@ -89,25 +89,25 @@ The hardware system operates as a streaming co-processor with full AXI4 infrastr
 
 ### 3.1 Resource-Optimized Time-Division Multiplexing (TDM)
 
-To enable deployment across both high-throughput data-center accelerators (AMD Xilinx Alveo U280) and compact edge SoCs (Zynq UltraScale+ MPSoC), the 256-step Sedenion multiplier (`cayley_dickson_mul_exact`) and the 45-step Plücker/twistor evaluator (`amplituhedron_g24_tdm`) utilize a shared, deeply pipelined 32×32 signed DSP architecture with full 64-bit internal accumulation prior to $\text{Q}16.16$ slicing (`[47:16]`).
+To enable deployment across both high-throughput data-center accelerators (AMD Xilinx Alveo U280) and compact edge SoCs (Zynq UltraScale+ MPSoC), the 256-step Sedenion multiplier (cayley_dickson_mul_exact) and the 45-step Plücker/twistor evaluator (amplituhedron_g24_tdm) utilize a shared, deeply pipelined 32×32 signed DSP architecture with full 64-bit internal accumulation prior to $\text{Q}16.16$ slicing ([47:16]).
 
 | Module / Subsystem | Latency (Cycles @ 300 MHz) | DSP48E2 Slices | Bit-Exactness / Remarks |
 | :--- | :---: | :---: | :--- |
-| `cayley_dickson_mul_exact` (16D) | ~260 | 3–4 | Bit-identical to combinatorial $16\text{D}$ multiplication |
-| `higgs_regularizer_16d` | 1 | 0 | Exact $\text{Q}16.16$ VEV shift |
-| `amplituhedron_g24_tdm` ($G_+(2,4)$) | 45 | 3–4 | $Y = C \cdot Z$ bit-identical to parallel Plücker |
-| `higgs_dynamic_updater_16d` | 33 | 3–4 | $SO(16)$-invariant $\Vert{}\phi\Vert{}^2$ gradient descent |
+| cayley_dickson_mul_exact (16D) | ~260 | 3–4 | Bit-identical to combinatorial $16\text{D}$ multiplication |
+| higgs_regularizer_16d | 1 | 0 | Exact $\text{Q}16.16$ VEV shift |
+| amplituhedron_g24_tdm ($G_+(2,4)$) | 45 | 3–4 | $Y = C \cdot Z$ bit-identical to parallel Plücker |
+| higgs_dynamic_updater_16d | 33 | 3–4 | $SO(16)$-invariant $\Vert{}\phi\Vert{}^2$ gradient descent |
 | **Total 3-Channel Parallel System** | **~1,330 (~4.44 $\mu\text{s}$)** | **~33–36** | **Full 3-channel concurrent arbitration** |
 
 ### 3.2 Zero-Copy AXI4-Stream DMA & Cryptographic Audit Trail
 
-* **Hardware Background Rejection (`filter_rejects = 1`):** Non-triggered QCD background events are dropped internally before asserting `M_AXIS_TVALID`, reducing host DDR4/HBM DMA write bandwidth by **$>95\%$** while preserving `TLAST` batch boundaries.
+* **Hardware Background Rejection (filter_rejects = 1):** Non-triggered QCD background events are dropped internally before asserting M_AXIS_TVALID, reducing host DDR4/HBM DMA write bandwidth by **$>95\%$** while preserving TLAST batch boundaries.
 * **Post-Quantum Audit Packet (512-bit):** Every accepted $t\bar{t}H$ candidate packet encapsulates:
   * 32-bit bunch-crossing nonce
-  * Winning channel ID (`0`: $\gamma\gamma$, `1`: Multilepton, `2`: $b\bar{b}$)
-  * Signed `min_plucker_q16` margin
-  * 128-bit Quantum Physically Unclonable Function (`QuPUF`) hardware fingerprint
-  * 256-bit ARX avalanche PQC signature (`best_pqc_signature`)
+  * Winning channel ID (0: $\gamma\gamma$, 1: Multilepton, 2: $b\bar{b}$)
+  * Signed min_plucker_q16 margin
+  * 128-bit Quantum Physically Unclonable Function (QuPUF) hardware fingerprint
+  * 256-bit ARX avalanche PQC signature (best_pqc_signature)
 
 ---
 

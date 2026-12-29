@@ -40,41 +40,41 @@ QPU-ARK addresses this bottleneck at the trigger inference layer by replacing de
 
 ### 2.1 Kinematic Feature Quantization & Sedenion Projection
 
-Reconstructed event observables—specifically di-jet invariant mass proximity ($m_{bb}$ or $m_{\gamma\gamma}$), angular separation ($\Delta R_{bb}$), event isotropy (Aplanarity $A$), and hadronic transverse energy sum ($H_T^{\text{had}}$)—are quantized to 8-bit unsigned integers:
+Reconstructed event observables—specifically di-jet invariant mass proximity ($m_{bb}$ or $m_{\gamma\gamma}$), angular separation ($\Delta R{bb}$), event isotropy (Aplanarity$A$), and hadronic transverse energy sum ($HT^{\text{had}}$)—are quantized to 8-bit unsigned integers:
 
-$$\mathbf{w} = \big(\text{wave\_m}, \text{wave\_ui}, \text{wave\_ej}, \text{wave\_ek}\big) \in \mathbb{R}^4$$
+$$\mathbf{w} = \big(\text{wave\m}, \text{wave\ui}, \text{wave\ej}, \text{wave\ek}\big) \in \mathbb{R}^4$$
 
-Alongside second-order cross-correlation terms ($m \times A$, $m \times \Delta R_{bb}$, $A \times H_T^{\text{had}}$), these observables are embedded into a 512-bit $\text{Q}16.16$ Sedenion register $A \in \mathbb{S}$ and multiplied against a channel-calibrated reference state $B_{\text{ch}} \in \mathbb{S}$:
+Alongside second-order cross-correlation terms ($m \times A$, $m \times \Delta R{bb}$, $A \times HT^{\text{had}}$), these observables are embedded into a 512-bit $\text{Q}16.16$ Sedenion register $A \in \mathbb{S}$ and multiplied against a channel-calibrated reference state $B{\text{ch}} \in \mathbb{S}$:
 
-$$P = A \cdot_{\mathbb{S}} B_{\text{ch}} = \sum_{k=0}^{15} p_k e_k$$
+$$P = A \cdot{\mathbb{S}} B{\text{ch}} = \sum{k=0}^{15} pk ek$$
 
 where multiplication follows the recursive Cayley-Dickson sign table:
 
-$$e_i e_j = (-1)^{\sigma(i,j)} e_{i \oplus j}, \quad i,j \in \{0, \dots, 15\}$$
+$$ei ej = (-1)^{\sigma(i,j)} e{i \oplus j}, \quad i,j \in \{0, \dots, 15\}$$
 
 ### 2.2 Zero-Divisor Regularization via Closed-Loop Mexican-Hat Potential
 
 Unlike real, complex, quaternion, or octonion algebras, 16-dimensional Sedenions lose norm multiplicativity ($\Vert{}XY\Vert{} \neq \Vert{}X\Vert{}\Vert{}Y\Vert{}$) and contain non-trivial **zero-divisors**:
 
-$$\exists X, Y \neq 0 \quad \text{s.t.} \quad X \cdot_{\mathbb{S}} Y = 0 \quad \left(\text{e.g., } (e_3 + e_{10})(e_6 - e_{15}) = 0\right)$$
+$$\exists X, Y \neq 0 \quad \text{s.t.} \quad X \cdot_{\mathbb{S}} Y = 0 \quad \left(\text{e.g., } (e3 + e{10})(e6 - e{15}) = 0\right)$$
 
 In physical feature space, experimental noise fluctuations approaching a zero-divisor subspace can cause algebraic collapse ($P \to 0$), destroying discrimination power. QPU-ARK prevents singular degeneracy by coupling a dynamic Higgs vacuum expectation value (VEV) field $\phi \in \mathbb{R}^{16}$ governed by discrete gradient descent on a Mexican-hat potential:
 
-$$V(\phi) = -\frac{1}{2}\mu_{\text{eff}}^2 \Vert{}\phi\Vert{}^2 + \frac{1}{4}\lambda \Vert{}\phi\Vert{}^4$$
+$$V(\phi) = -\frac{1}{2}\mu{\text{eff}}^2 \Vert{}\phi\Vert{}^2 + \frac{1}{4}\lambda \Vert{}\phi\Vert{}^4$$
 
-$$\phi_i(t+1) = \phi_i(t) - \eta \left(-\mu_{\text{eff}}^2 + \lambda \sum_{k=0}^{15} \phi_k(t)^2\right) \phi_i(t)$$
+$$\phii(t+1) = \phi_i(t) - \eta \left(-\mu_{\text{eff}}^2 + \lambda \sum{k=0}^{15} \phik(t)^2\right) \phii(t)$$
 
 When a zero-divisor hazard (zd_hazard) or non-positive geometric margin is detected, $\mu_{\text{eff}}^2$ is dynamically boosted, expanding the VEV radius $\Vert{}\phi\Vert{} = \sqrt{\mu_{\text{eff}}^2 / \lambda}$ and shifting the regularized link matrix $C \in \mathbb{R}^{2 \times 4}$ away from the singular locus.
 
 ### 2.3 Amplituhedron $G_+(2,4)$ Plücker Positivity Criterion
 
-The regularized upper components of $P$ populate a $2 \times 4$ link matrix $C$. Candidate events are classified by evaluating all six $2 \times 2$ Plücker minors on the positive Grassmannian $G_+(2,4)$:
+The regularized upper components of $P$ populate a $2 \times 4$ link matrix $C$. Candidate events are classified by evaluating all six $2 \times 2$ Plücker minors on the positive Grassmannian $G+(2,4)$:
 
-$$\Delta_{ij} = C_{0,i} C_{1,j} - C_{0,j} C_{1,i} > 0, \quad \forall (i,j) \in \{(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)\}$$
+$$\Delta{ij} = C{0,i} C{1,j} - C{0,j} C{1,i} > 0, \quad \forall (i,j) \in \{(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)\}$$
 
 An event passes the geometric trigger (is_positive = 1) if and only if:
 
-$$\min_{(i,j)} \Delta_{ij} > 0$$
+$$\min{(i,j)} \Delta{ij} > 0$$
 
 simultaneously producing the twistor-projected amplitude matrix $Y = C \cdot Z$.
 
@@ -156,9 +156,9 @@ qpu-ark-tth-accelerator/
 ---
 
 6. References & Citation
-ATLAS Collaboration, "Observation of Higgs boson production in association with a top quark pair at the LHC with the ATLAS detector", Phys. Lett. B 784 (2018) 173-191, DOI: 10.1016/j.physletb.2018.07.035.
-ATLAS Collaboration, "Observation of $H \to b\bar{b}$ decays and $VH$ production with the ATLAS detector", Phys. Lett. B 786 (2018) 59-86, DOI: 10.1016/j.physletb.2018.09.013.
-Arkani-Hamed, N., & Trnka, J., "The Amplituhedron", JHEP 10 (2014) 030, DOI: 10.1007/JHEP10(2014)030.
+ATLAS Collaboration, Observation of Higgs boson production in association with a top quark pair at the LHC with the ATLAS detector, Phys. Lett. B 784 (2018) 173-191, DOI: 10.1016/j.physletb.2018.07.035.
+ATLAS Collaboration, Observation of $H \to b\bar{b}$ decays and $VH$ production with the ATLAS detector, Phys. Lett. B 786 (2018) 59-86, DOI: 10.1016/j.physletb.2018.09.013.
+Arkani-Hamed, N., & Trnka, J., The Amplituhedron, JHEP 10 (2014) 030, DOI: 10.1007/JHEP10(2014)030.
 
 
 

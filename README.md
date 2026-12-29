@@ -124,7 +124,7 @@ Evaluated against a 10,000-event synthetic ATLAS $t\bar{t}H(H \to b\bar{b})$ vs.
 
 ---
 
-## 5. Repository structure and reproducibility (assuming provision of encrypted IP)
+## 5. Repository structure and reproducibility (prerequisite that the service be provided exclusively via encrypted FPGA-IP.)
 
 ```text
 qpu-ark-tth-accelerator/

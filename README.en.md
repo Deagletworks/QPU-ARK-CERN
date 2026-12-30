@@ -14,7 +14,7 @@
 * **Channel 1**: H → Multilepton (\(WW^* / ZZ^* / \tau\tau\))
 * **Channel 2**: H → bb̄ (Bottom quark pair decay + FeRAM/VCSEL physical interface)
 
-> 📄 For the complete mathematical formulation, Grassmannian G₊(2,4) Plücker positivity proofs, and ATLAS Run 2 benchmark metrics, see **[WHITEPAPER.md](WHITEPAPER.md)**.
+> 📄 For the complete mathematical formulation, Grassmannian G₊(2,4) Plücker positivity proofs, and ATLAS Run 2 benchmark metrics, see **[White-Paper.md](White-Paper.md)**.
 
 ---
 

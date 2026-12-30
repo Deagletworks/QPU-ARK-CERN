@@ -23,7 +23,7 @@
 1. **8-Bit Kinematic + Cross-Term Sedenion Projection**:
    Quantizes reconstructed event observables（mbb/m, Rbb, Aplanarity A, HThad） and second-order cross-correlations into a 512-bit Q16.16 fixed-point 16-dimensional Cayley–Dickson (Sedenion, S) algebra register.
 2. **Closed-Loop Mexican-Hat Mass-Generation Operator**:
-   Detects algebraic zero-divisors (e.g., (e₃ + e₁₀)(e₆ - e₁₅) = 0) in real time and dynamically modulates the effective mass gap =√μeff2/λ to stabilize signal topologies while rejecting >96.5% of QCD tt̄ + bb̄ background events.
+   Detects algebraic zero-divisors (e.g., (e₃ + e₁₀)(e₆ - e₁₅) = 0) in real time and dynamically modulates the effective mass gap norm|Φ|=√μeff2/λ to stabilize signal topologies while rejecting >96.5% of QCD tt̄ + bb̄ background events.
 3. **Ultra-Compact Time-Division Multiplexing (TDM)**:
    Both the 256-step Sedenion multiplier (`cayley_dickson_mul_exact`) and 45-step Plücker/twistor evaluator (`amplituhedron_g24_tdm`) share single `32x32` signed DSP pipelines, requiring **only ~33–36 DSP48E2 slices** for all three parallel channels combined.
 4. **Zero-Copy AXI4-Stream DMA & 256-Bit PQC Audit Trail**:

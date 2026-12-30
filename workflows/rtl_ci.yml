@@ -1,0 +1,97 @@
+name: QPU-ARK RTL & Host CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  release:
+    types: [ published ]
+
+jobs:
+  rtl-verification:
+    name: Icarus Verilog RTL Simulation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile & Run 3-Channel Parallel Trigger Testbench
+        run: |
+          iverilog -g2005 -Wall -o sim_3ch.vvp \
+            rtl/cayley_dickson_mul_exact.v \
+            rtl/higgs_regularizer_16d.v \
+            rtl/amplituhedron_g24_tdm.v \
+            rtl/higgs_dynamic_updater_16d.v \
+            rtl/higgs_amplituhedron_qpu_top.v \
+            rtl/qpu_system_2nd_layer_sec.v \
+            rtl/qpu_system_amplituhedron_integrated_top_8b.v \
+            rtl/qpu_unified_higgs_system_top_8b.v \
+            rtl/tth_3channel_parallel_qpu_top.v \
+            tb/tb_tth_3channel_parallel.v
+          vvp sim_3ch.vvp | tee sim_3ch.log
+          if grep -q "FAIL" sim_3ch.log; then
+            echo "ERROR: Failure detected in tb_tth_3channel_parallel!"
+            exit 1
+          fi
+
+      - name: Compile & Run AXI4-Stream DMA Zero-Copy Testbench
+        run: |
+          iverilog -g2005 -Wall -o sim_dma.vvp \
+            rtl/cayley_dickson_mul_exact.v \
+            rtl/higgs_regularizer_16d.v \
+            rtl/amplituhedron_g24_tdm.v \
+            rtl/higgs_dynamic_updater_16d.v \
+            rtl/higgs_amplituhedron_qpu_top.v \
+            rtl/qpu_system_2nd_layer_sec.v \
+            rtl/qpu_system_amplituhedron_integrated_top_8b.v \
+            rtl/qpu_unified_higgs_system_top_8b.v \
+            rtl/tth_3channel_parallel_qpu_top.v \
+            rtl/axis_dma_tth_3ch_wrapper.v \
+            tb/tb_axis_dma_tth_3ch.v
+          vvp sim_dma.vvp | tee sim_dma.log
+          if grep -q "FAIL" sim_dma.log; then
+            echo "ERROR: Failure detected in tb_axis_dma_tth_3ch!"
+            exit 1
+          fi
+
+      - name: Upload Simulation Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl-simulation-logs
+          path: |
+            sim_3ch.log
+            sim_dma.log
+
+  python-benchmark-and-driver:
+    name: Python Kinematic Optimizer & Driver Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy
+
+      - name: Run 8-bit ATLAS ttH Offset Optimization Benchmark
+        run: |
+          python3 host/benchmark_8bit_tth.py
+
+      - name: Run PYNQ 3-Channel Driver Emulation Check
+        run: |
+          python3 host/pynq_qpu_ark_3ch_driver.py

@@ -165,6 +165,7 @@ ATLAS Collaboration, Observation of $H \to b\bar{b}$ decays and $VH$ production 
 Arkani-Hamed, N., & Trnka, J., The Amplituhedron, JHEP 10 (2014) 030, DOI: 10.1007/JHEP10(2014)030.
 ---
 ---
+<img width="1965" height="480" alt="Gemini_Generated_Image" src="https://github.com/user-attachments/assets/3f154b9e-d57a-4d11-853f-d20cc0712a7a" />
 
 # Hypercomplex Quantum-Classical Hybrid Computing Infrastructure: Non-Associative Sedenion Physics on Multi-FPGA, Multiferroic SAW, and VCSEL-NV Center Ring Architectures
 

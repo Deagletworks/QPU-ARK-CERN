@@ -1,3 +1,6 @@
+<img width="1349" height="736" alt="QPU -ARK-CERN" src="https://github.com/user-attachments/assets/e7c43ab6-9f76-41bb-9caf-0196e2015e07" />
+
+
 # QPU-ARK: Sedenion-Amplituhedron Hardware Accelerator for Real-Time tt̄H Triggering
 
 [![License](https://shields.io)](LICENSE)

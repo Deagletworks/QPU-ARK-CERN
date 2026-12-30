@@ -8,11 +8,11 @@
 
 ## 1. Executive Summary
 
-Deagletworks Inc. is spearheading the research and development of **QPU-ARK**, a room-temperature quantum-classical hybrid computing infrastructure that directly maps **16-dimensional hypercomplex algebra (Sedenions, $\mathbb{S}$) and Dixon algebra ($\mathbb{C}\otimes\mathbb{H}\otimes\mathbb{O}$)** onto a physical architecture comprising **multiferroic thin-film Surface Acoustic Wave (SAW) devices, VCSEL optical interconnects, and Nitrogen-Vacancy (NV) centers embedded within FeRAM layers**.
+Deagletworks Inc. is spearheading the research and development of **QPU-ARK**, a room-temperature quantum-classical hybrid computing infrastructure that directly maps **16-dimensional hypercomplex algebra (Sedenions, S) and Dixon algebra (C　x H　x O) ** onto a physical architecture comprising **multiferroic thin-film Surface Acoustic Wave (SAW) devices, VCSEL optical interconnects, and Nitrogen-Vacancy (NV) centers embedded within FeRAM layers**.
 
 Whereas conventional cryogenic superconducting quantum computers (NISQ) face severe bottlenecks in dilution refrigeration costs, rapid decoherence, and classical-quantum data transfer overhead, our architecture leverages the fundamental magneto-electro-optical coupling relation as its physical operating principle:
 
-$$\Delta\mathbf{m} - \mu\varepsilon(h\nu) = \mathbb{H} \times \mathbb{O}$$
+Δm - με(h\ν) = H x O
 
 By fusing **300 MHz multi-FPGA ring interconnects** with room-temperature solid-state quantum media, Deagletworks aims to commercialize a scalable, non-associative physical-reservoir accelerator tailored for high-energy physics simulations, ultra-low-latency event filtering, and hardware-rooted post-quantum security.
 
@@ -24,17 +24,17 @@ Through clean-room mathematical modeling and synthesizable Verilog RTL codebases
 
 ### 2.1 Hypercomplex Mathematical Engine (Sedenion Standard Model Extension)
 * **Electroweak Symmetry Breaking via Zero-Divisor Manifolds**:
-  Formalized spontaneous symmetry breaking $SU(2)_L \times U(1)_Y \to U(1)_{\text{em}}$ by relaxing the Higgs vacuum expectation value (VEV) onto the **Zero-Divisor Manifold** $\mathcal{Z}(\mathbb{S})$ (e.g., $Z_1 = \frac{v}{\sqrt{2}}(e_1 + e_{10})$). This mechanism preserves $SU(3)_C \times U(1)_{\text{em}}$ as an exact stabilizer subgroup while algebraically protecting right-handed neutrinos ($\nu_R$) from tree-level Dirac masses.
+  Formalized spontaneous symmetry breaking ＜Φ＞ = v/√２(e1 + e10) by relaxing the Higgs vacuum expectation value (VEV) onto the **Zero-Divisor Manifold** SU(3)C (e.g., ＜Φ＞ = v/√２(e1 + e10) . This mechanism preserves SU(3)C x U(1)em as an exact stabilizer subgroup while algebraically protecting right-handed neutrinos  ν  from tree-level Dirac masses.
 * **Non-Associative Feynman Rules & Unitarity Preservation**:
-  Established binary-tree bracket symmetrization and Moore–Penrose pseudoinverse propagators (via physical state projection $\mathcal{P}_{\text{phys}}$), rigorously preserving the optical theorem (modified Cutkosky rules) and the Goldstone boson equivalence theorem in high-energy scattering limits.
+  Established binary-tree bracket symmetrization and Moore–Penrose pseudoinverse propagators (via physical state projection Pphys, rigorously preserving the optical theorem (modified Cutkosky rules) and the Goldstone boson equivalence theorem in high-energy scattering limits.
 
 ### 2.2 Hardware Accelerator RTL (Zynq UltraScale+ / PCIe XDMA Compliant)
 * **3-Channel Parallel $t\bar{t}H$ Event Discrimination Core (`tth_3channel_parallel_qpu_top`)**:
-  Evaluates $H \to \gamma\gamma$, Multilepton, and $H \to b\bar{b}$ decay channels concurrently at 300 MHz, arbitrating the winning channel via Q16.16 Plücker margins while actively monitoring zero-divisor singularities (`channel_zd_hazards`).
+  Evaluates  H→rr, Multilepton, and H→bb  decay channels concurrently at 300 MHz, arbitrating the winning channel via Q16.16 Plücker margins while actively monitoring zero-divisor singularities (`channel_zd_hazards`).
 * **Zero-Copy DMA Streaming Wrapper (`axis_dma_tth_3ch_wrapper`)**:
   Drops QCD background events directly inside the FPGA fabric (`cfg_filter_rejects = 1`) without consuming PCIe host bandwidth, emitting 512-bit triggered packets authenticated in a single shot with a Quantum PUF key (`best_qupuf_key`) and a Post-Quantum Cryptography signature (`best_pqc_signature`).
 * **SAW–VCSEL Ring Bridge (`saw_vcsel_ring_bridge`)**:
-  Harmonizes speed-of-light optical synchronization (VCSEL: $< 5\text{ ns}$) with non-reciprocal acoustic wave delay (multiferroic SAW: $\sim 300\text{ ns}$, $S_{21} \neq S_{12}$) via a chirp-synchronized elastic phase-lock latch, physically emulating $S_3$ generation cycling and one-loop radiative mass shifts across a 3-node FPGA ring.
+  Harmonizes speed-of-light optical synchronization (VCSEL: $< 5\text{ ns}$) with non-reciprocal acoustic wave delay (multiferroic SAW: sim 300ns, S21≠S12 via a chirp-synchronized elastic phase-lock latch, physically emulating S3 generation cycling and one-loop radiative mass shifts across a 3-node FPGA ring.
 
 ---
 
@@ -58,7 +58,7 @@ Anchored by our pending foundational patent application (**QPU-ARK**, targeting 
 ### Phase 1: Multi-Node FPGA Emulation & Physical Prototype Validation (Q1 – Q4 2027)
 * **Target TRL**: TRL 4 $\to$ TRL 5 (Integrated system validation in a laboratory environment)
 * **Key Milestones**:
-  1. **3-Node Ring Cluster Deployment**: Interconnect three Zynq UltraScale+ / Alveo boards via QSFP28 optical transceivers (VCSEL) and external SAW delay-line evaluation boards to benchmark $S_3$ generation symmetry and one-loop radiative mass corrections in hardware.
+  1. **3-Node Ring Cluster Deployment**: Interconnect three Zynq UltraScale+ / Alveo boards via QSFP28 optical transceivers (VCSEL) and external SAW delay-line evaluation boards to benchmark S3 generation symmetry and one-loop radiative mass corrections in hardware.
   2. **Asynchronous Physical Front-End Integration**: Implement Clock Domain Crossing (CDC) bridges and watchdog timeout protection between the 300 MHz FPGA core and slower FeRAM / NV-center fluorescence readout ADCs.
   3. **Vivado Timing Closure & DSP48E2 Optimization**: Achieve full timing closure at 300 MHz ($\text{WNS} > 0.2\text{ ns}$) across all Q16.16 non-reciprocal multiplication pipelines.
 

@@ -3,6 +3,7 @@
 **Project Code: QPU-ARK / GRAVITY-16D**  
 **Date: December 2026**  
 **Published by: Deagletworks Inc. (Public Repository Strategic Document)**
+<img width="1344" height="756" alt="物理シミュレーション・ビジネス" src="https://github.com/user-attachments/assets/b593d538-c445-4a0b-b6e2-de7c35157837" />
 
 ---
 

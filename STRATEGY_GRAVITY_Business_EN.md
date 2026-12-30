@@ -20,6 +20,7 @@ By fusing **300 MHz multi-FPGA ring interconnects** with room-temperature solid-
 ---
 
 ## 2. Core Technological Advantages & Verified Milestones
+<img width="1344" height="756" alt="image_3e20a2aa" src="https://github.com/user-attachments/assets/0ec06759-8f3b-4306-8096-001d3f30a3b1" />
 
 Through clean-room mathematical modeling and synthesizable Verilog RTL codebases published in our repository, we have verified the foundational architecture across the following two pillars:
 

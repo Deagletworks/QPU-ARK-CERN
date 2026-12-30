@@ -100,5 +100,5 @@ triggered_packets = drv.run_dma_batch(waves_yy, waves_ml, waves_bb, filter_rejec
 
 ## License & Citation
 
-This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.  
+This project is licensed under the **Apache License 2.0** — see the [Licese](Licese.md) file for details.  
 If you use QPU-ARK in your research or trigger architecture benchmarks, please cite **[White-Paper.md](White-Paper.md)** via our Zenodo DOI.

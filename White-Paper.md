@@ -10,6 +10,7 @@
 **Target Platform:** Xilinx Alveo U280 / Zynq UltraScale+ MPSoC (300 MHz)  
 
 ---
+<img width="1344" height="756" alt="１６元数ヒッグス係数関係図" src="https://github.com/user-attachments/assets/1d77006c-53b6-46fa-b6e0-f8933301405a" />
 
 ## Abstract
 

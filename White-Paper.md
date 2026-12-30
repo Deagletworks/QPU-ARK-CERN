@@ -154,12 +154,50 @@ qpu-ark-tth-accelerator/
 └── software/
     ├── qpu_ark_3ch_driver.cpp        # C++ XRT / Linux DMA driver
     └── offline_offset_optimizer.py   # Python-based Q16.16 calibration tool
+
+
+```
 ---
 
 6. References & Citation
 ATLAS Collaboration, Observation of Higgs boson production in association with a top quark pair at the LHC with the ATLAS detector, Phys. Lett. B 784 (2018) 173-191, DOI: 10.1016/j.physletb.2018.07.035.
 ATLAS Collaboration, Observation of $H \to b\bar{b}$ decays and $VH$ production with the ATLAS detector, Phys. Lett. B 786 (2018) 59-86, DOI: 10.1016/j.physletb.2018.09.013.
 Arkani-Hamed, N., & Trnka, J., The Amplituhedron, JHEP 10 (2014) 030, DOI: 10.1007/JHEP10(2014)030.
+---
+---
 
+# Hypercomplex Quantum-Classical Hybrid Computing Infrastructure: Non-Associative Sedenion Physics on Multi-FPGA, Multiferroic SAW, and VCSEL-NV Center Ring Architectures
+
+## Abstract
+We present a scalable, hardware-accelerated physical simulation and real-time event-filtering architecture that maps non-associative 16-dimensional hypercomplex algebra (Sedenions, $\mathbb{S}$) and Dixon algebra ($\mathbb{C} \otimes \mathbb{H} \otimes \mathbb{O}$) onto a multi-FPGA ring coupled via **VCSEL optical interconnects** and **non-reciprocal multiferroic Surface Acoustic Wave (SAW) waveguides**. Governed by the fundamental magneto-electro-optical relation $\Delta\mathbf{m} - \mu\varepsilon(h\nu) = \mathbb{H} \times \mathbb{O}$, the system exploits the $10^5$ velocity disparity between optical synchronization ($c$) and acoustic delay ($v_{\text{SAW}}$) to physically realize $S_3$ generation symmetry breaking, zero-divisor manifold stabilization, and one-loop radiative mass corrections in high-energy physics (specifically $t\bar{t}H$ channel discrimination).
+
+<img width="1344" height="756" alt="image_3e20a2aa" src="https://github.com/user-attachments/assets/f74137b7-7ed8-4cfb-94c4-d894132e4b81" />
+# 1. Theoretical Foundation: Sedenion Higgs Mechanism & Hardware Mapping
+In standard model formulations over Sedenions $\mathbb{S} = \mathbb{O} \oplus \mathbb{O}e_8$, spontaneous electroweak symmetry breaking $SU(2)_L \times U(1)_Y \to U(1)_{\text{em}}$ occurs when the Higgs vacuum expectation value (VEV) relaxes onto the **Zero-Divisor Manifold** $\mathcal{Z}(\mathbb{S})$ (e.g., $Z_1 = \frac{v}{\sqrt{2}}(e_1 + e_{10})$) to minimize the associator potential:
+
+$$V(\Phi) = -\mu^2 \|\Phi\|^2 + \lambda \|\Phi\|^4 + \kappa \sum_{i} \|[\Phi, E_i, \Phi^*]\|^2$$
+
+### Physical Realization Equation
+$$\Delta\mathbf{m} - \mu\varepsilon(h\nu) = \mathbb{H} \times \mathbb{O}$$
+* **Left-Hand Side (Analog Multiferroic Layer)**: Magnetization dynamics ($\Delta\mathbf{m}$) and ferroelectric strain ($\varepsilon$) modulated by optical excitation ($h\nu$) dynamically sculpt the effective potential landscape and define the vacuum reference axis.
+* **Right-Hand Side (Quantum NV-Center & FPGA Layer)**: Nitrogen-Vacancy (NV) spin ensembles embedded in the FeRAM layer execute $SU(2)$ rotations ($\mathbb{H}$) coupled to multi-spin nuclear/ferroelectric states ($\mathbb{O}$), while FPGA QPU cores evaluate Plücker margins and non-associative binary-tree amplitudes in Q16.16 fixed-point arithmetic.
+
+---
+
+## 2. Multi-Node Ring Architecture (VCSEL + Multiferroic SAW)
+To emulate three fermion generations ($S_3$ cyclic permutation $\tau^3 = 1$) and non-associative interference ($\mathcal{I}_{\text{assoc}}$) without pipeline deadlocks, three QPU nodes are interconnected in a dual-media closed ring:
+
+| Interconnect Medium | Propagation Speed / Latency | Physical & Algebraic Role |
+| :--- | :--- | :--- |
+| **VCSEL Optical Ring** (CW & CCW) | $c \approx 3 \times 10^8\text{ m/s}$ ($< 5\text{ ns}$) | Global `SYSREF` clock lock, speed-of-light state broadcast, and $S_3$ cyclic channel permutation. |
+| **Multiferroic SAW Waveguide** | $v_{\text{SAW}} \approx 4 \times 10^3\text{ m/s}$ ($\sim 300\text{ ns}$ / $90\text{ clk}$) | Non-reciprocal phase/gain asymmetry ($S_{21} \neq S_{12}$), acoustic reservoir memory for 1-loop self-energy feedback, and direct strain drive ($\varepsilon$) on NV centers. |
+
+---
+
+## 3. Digital RTL Architecture & Zero-Copy DMA Pipeline
+Each FPGA node operates at **300 MHz** (`3.333 ns` period) and integrates:
+1. **`axis_dma_tth_3ch_wrapper`**: Ingests 128-bit kinematic event streams via `S_AXIS`, drops QCD background events in zero-copy hardware (`cfg_filter_rejects = 1`), and emits 512-bit triggered packets authenticated by Quantum PUF (`best_qupuf_key`) and Post-Quantum Cryptography (`best_pqc_signature`).
+2. **`tth_3channel_parallel_qpu_top`**: Evaluates $H \to \gamma\gamma$, $H \to \text{Multilepton}$, and $H \to b\bar{b}$ in parallel, arbitrating the winning channel via `max_plucker_margin_q16` while monitoring zero-divisor singularities (`channel_zd_hazards`).
+3. **`saw_vcsel_ring_bridge`**: Performs chirp-synchronized elastic latching of demodulated SAW I/Q signals and applies non-reciprocal Q16.16 offset modulation (`gain_cw_q16` vs. `gain_ccw_q16`) to subsequent epochs.
 
 

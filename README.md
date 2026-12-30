@@ -1,3 +1,5 @@
+<img width="1349" height="736" alt="QPU -ARK-CERN" src="https://github.com/user-attachments/assets/37825272-cc93-4d28-8603-0959eaa0b5c5" />
+
 
 # **QPU-ARK: 16元数・アンプリチューヘドロン幾何学による実時間 \$t\\bar{t}H\$ イベントトリガー・ハードウェアアクセラレータ**
 

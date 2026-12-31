@@ -1,3 +1,4 @@
+（CRYSTAL-ARK™ powered by C@I_Press / Deagletworks © Asset of Humanity）
 <img width="1349" height="736" alt="QPU -ARK-CERN" src="https://github.com/user-attachments/assets/37825272-cc93-4d28-8603-0959eaa0b5c5" />
 
 

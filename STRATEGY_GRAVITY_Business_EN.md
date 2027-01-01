@@ -126,6 +126,7 @@ Deagletworks implements this mathematical model on real-time edge hardware:
 ---
 
 # §3. Long-Term Vision: Expansion into Earth–Moon–Mars Circular Logistics Infrastructure (C@I_Press Corridor)
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/b23829ac-c458-4e88-aa9d-ea11f6371095" />
 
 The $\Delta m - \mu \varepsilon(h\nu) = \mathbb{H} \times \mathbb{O}$ 3-RING architecture can replace conventional fuel engines, motors, and generators, adapting into circular propulsion tunnels, tubes, and rings for Earth–Mars rocket logistics.
 

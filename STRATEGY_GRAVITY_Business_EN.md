@@ -128,18 +128,3 @@ Mode B: High-Strength & Fixed-CoG	High-gain barrier walls (\(\alpha_{\text{ZD}} 
 Lower construction costs, resilient coastal/urban defense, nano-scale vibration isolation
 
 
-
-## 4. Global Commercialization & IP Strategy ("Fūrinkazan" Roadmap)
-
-Anchored by comprehensive intellectual property spanning foundational theory, RTL cores, and board-level prototypes, Deagletworks executes a four-phase global rollout:
-1. Phase 1 [Wind / 風]: Core Patent Portfolio & Benchmarking (Present – 2027)
-	• Secure foundational domestic and PCT international patents covering the 16D QPU architecture and spatial potential routing.
-	• Publish quantitative benchmarks from board-level hardware demonstrations (AFE measurement boards and FPGA reference platforms).
-2. Phase 2 [Forest / 林]: Ecosystem Diffusion & SDK Deployment (2027 – 2028)
-	• Deliver evaluation kits (IP cores and SDKs) to Tier-1 suppliers for "Localized Vibration-Free Islands" in semiconductor fabs and "Ultra-Thin Active Damping Modules" in next-generation EVs.
-3. Phase 3 [Fire / 火]: Joint Commercialization with Global Leaders (2028 – 2030)
-	• Establish joint ventures and licensing agreements with aerospace OEMs, rail manufacturers, and major construction/civil engineering firms for mass-market integration.
-4. Phase 4 [Mountain / 山]: Global Standard for Smart Infrastructure (2030 and beyond)
-	• Establish "Spatial Impedance & Effective-Mass Control IP" as the de facto standard across next-generation mobility and disaster-resilient infrastructure worldwide.
-
-*Copyright © 2026 Deagletworks Inc. All Rights Reserved.*
